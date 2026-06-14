@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 10 — Body & Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d9488;--teal-l:#ccfbf1;
+  --sky:#0284c7;--sky-l:#e0f2fe;
+  --red:#dc2626;--red-l:#fee2e2;
+  --green:#16a34a;--green-l:#dcfce7;
+  --amber:#d97706;--amber-l:#fef3c7;
+  --violet:#7c3aed;--violet-l:#ede9fe;
+  --rose:#e11d48;--rose-l:#ffe4e6;
+  --muted:#64748b;--border:#e2e8f0;
+  --bg:#f0fdfa;--card:#fff;--ink:#1e293b;
+  --radius:16px;--shadow:0 4px 24px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#134e4a 0%,#0f766e 45%,#0d9488 100%);color:#fff;padding:52px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:4px 18px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;position:relative}
+.hero h1{font-size:clamp(28px,6vw,52px);font-weight:900;margin-bottom:10px;text-shadow:0 2px 16px rgba(0,0,0,.2);position:relative}
+.hero p{font-size:15px;opacity:.8;margin-bottom:20px;position:relative}
+.hero-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.hero-pills span{background:rgba(255,255,255,.12);border-radius:100px;padding:5px 16px;font-size:13px;font-weight:700}
+.objectives{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 22px;margin-top:20px;max-width:480px;margin-left:auto;margin-right:auto;text-align:left;font-size:13px;line-height:2;position:relative}
+
+/* NAV */
+.nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{padding:13px 15px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .2s}
+.nav-btn:hover{color:var(--teal)}
+.nav-btn.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* SECTIONS */
+.section{display:none;padding:30px 20px;max-width:980px;margin:0 auto}
+.section.active{display:block}
+.sec-title{font-size:22px;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.sec-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+
+/* CARD */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px;border:1px solid var(--border)}
+
+/* ── WARMUP: BODY CLICK MAP ── */
+.body-map-wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+.body-svg-container{flex:0 0 auto;position:relative}
+.body-part{cursor:pointer;transition:all .2s;fill:#bae6fd;stroke:#0284c7;stroke-width:1.5}
+.body-part:hover{fill:#7dd3fc}
+.body-part.found{fill:var(--green-l);stroke:var(--green)}
+.body-part.active-target{fill:var(--amber-l);stroke:var(--amber);animation:pulse-part 1s infinite alternate}
+@keyframes pulse-part{from{opacity:1}to{opacity:.5}}
+.bm-side{flex:1;min-width:240px}
+.bm-prompt{background:linear-gradient(135deg,#134e4a,#0d9488);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:14px;text-align:center}
+.bm-prompt .bm-label{font-size:11px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.bm-prompt .bm-word{font-size:22px;font-weight:900}
+.bm-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bm-tag{padding:5px 13px;border-radius:100px;font-size:13px;font-weight:700;border:1.5px solid var(--border)}
+.bm-tag.found{background:var(--green-l);color:var(--green);border-color:#bbf7d0}
+.bm-tag.pending{background:#f8fafc;color:var(--muted)}
+
+/* PART TABS */
+.part-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.part-tab{padding:8px 18px;border-radius:100px;border:2px solid var(--border);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;background:#fff;color:var(--muted);transition:all .2s}
+.part-tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.part-panel{display:none}
+.part-panel.active{display:block}
+
+/* ACT TABS */
+.act-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.act-tab{padding:7px 15px;border-radius:100px;border:2px solid var(--border);font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;background:#fff;color:var(--muted);transition:all .2s}
+.act-tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.act-panel{display:none}
+.act-panel.active{display:block}
+
+/* VOCAB TABLE */
+.dual-table{width:100%;border-collapse:collapse;font-size:13px}
+.dual-table th{padding:10px 13px;text-align:left;font-weight:700;font-size:12px;color:#fff}
+.dual-table th.th-body{background:var(--rose)}
+.dual-table th.th-sym{background:var(--teal)}
+.dual-table td{padding:9px 13px;border-bottom:1px solid var(--border)}
+.dual-table tr:nth-child(even) td{background:#f0fdfa}
+.dual-table tr:hover td{background:var(--teal-l)}
+
+/* VFC */
+.vfc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:16px}
+.vfc{height:168px;perspective:800px;cursor:pointer}
+.vfc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.vfc.flipped .vfc-inner{transform:rotateY(180deg)}
+.vfc-front,.vfc-back{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.vfc-front{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border:2px solid #99f6e4}
+.vfc-front .ve{font-size:30px;margin-bottom:7px}
+.vfc-front .vw{font-size:13px;font-weight:800;color:var(--teal)}
+.vfc-front .vp{font-size:10px;color:var(--violet);margin-top:3px}
+.vfc-back{background:linear-gradient(135deg,#134e4a,#0d9488);color:#fff;transform:rotateY(180deg)}
+.vfc-back .vm{font-size:12px;font-weight:800;margin-bottom:4px}
+.vfc-back .vex{font-size:10px;opacity:.85;line-height:1.5}
+.vtable{width:100%;border-collapse:collapse;font-size:13px}
+.vtable th{background:var(--teal);color:#fff;padding:11px 13px;text-align:left;font-size:12px;font-weight:700}
+.vtable th:first-child{border-radius:10px 0 0 0}
+.vtable th:last-child{border-radius:0 10px 0 0}
+.vtable td{padding:9px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+.vtable tr:nth-child(even) td{background:#f0fdfa}
+.vtable tr:hover td{background:var(--teal-l)}
+.wrd{font-weight:800;color:var(--teal)}
+.pron{color:var(--violet);font-size:11px}
+.tbadge{display:inline-block;padding:2px 9px;border-radius:100px;font-size:10px;font-weight:700;text-transform:uppercase}
+.t-noun{background:var(--sky-l);color:var(--sky)}
+.t-verb{background:var(--green-l);color:var(--green)}
+.t-adj{background:var(--violet-l);color:var(--violet)}
+.t-phrase{background:var(--amber-l);color:var(--amber)}
+.search-bar input{width:100%;padding:10px 16px;border:2px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:14px;outline:none;transition:border-color .2s;margin-bottom:14px}
+.search-bar input:focus{border-color:var(--teal)}
+
+/* GRAMMAR / EXPRESSIONS */
+.g-box{border-radius:14px;padding:16px 20px;margin-bottom:14px}
+.g-teal{background:linear-gradient(135deg,var(--teal-l),var(--sky-l));border-left:5px solid var(--teal)}
+.g-amber{background:linear-gradient(135deg,var(--amber-l),#fef9c3);border-left:5px solid var(--amber)}
+.g-box h3{font-size:15px;font-weight:800;margin-bottom:9px;color:var(--teal)}
+.g-amber h3{color:var(--amber)}
+.g-rule{font-size:14px;padding:7px 0;border-bottom:1px solid rgba(13,148,136,.15)}
+.g-rule:last-child{border-bottom:none}
+.g-hl{color:var(--violet);font-weight:800}
+
+/* KEY SENTENCES CARDS */
+.ks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.ks-card{border-radius:12px;padding:16px;border:2px solid var(--border)}
+.ks-card h4{font-size:13px;font-weight:800;margin-bottom:10px}
+.ks-booking{background:#eff6ff;border-color:#bfdbfe}
+.ks-booking h4{color:var(--sky)}
+.ks-doctor{background:#f0fdfa;border-color:#99f6e4}
+.ks-doctor h4{color:var(--teal)}
+.ks-pharmacy{background:#fdf4ff;border-color:#e9d5ff}
+.ks-pharmacy h4{color:var(--violet)}
+.ks-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ks-card li{font-size:12px;padding:6px 10px;background:rgba(255,255,255,.7);border-radius:8px;font-style:italic}
+
+/* CHAT */
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.bubble{max-width:78%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.6}
+.bub-a{background:var(--sky-l);border-bottom-left-radius:3px;align-self:flex-start}
+.bub-b{background:var(--teal-l);border-bottom-right-radius:3px;align-self:flex-end;text-align:right}
+.bub-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:2px}
+
+/* AUDIO */
+.audio-card{background:linear-gradient(135deg,#134e4a,#0d9488);border-radius:12px;padding:20px;color:#fff;text-align:center;margin-bottom:16px}
+.audio-btn{display:inline-block;padding:10px 22px;background:var(--amber);color:#fff;border-radius:100px;text-decoration:none;font-weight:800;font-size:14px;margin-top:8px}
+
+/* TABLE FILL EXPRESSION CATEGORIES */
+.expr-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
+.expr-col{border-radius:10px;border:2px solid var(--border);overflow:hidden}
+.expr-header{padding:9px 12px;font-size:12px;font-weight:800;text-align:center}
+.expr-ask .expr-header{background:var(--sky-l);color:var(--sky)}
+.expr-explain .expr-header{background:var(--rose-l);color:var(--rose)}
+.expr-sympathy .expr-header{background:var(--green-l);color:var(--green)}
+.expr-body{min-height:90px;padding:8px;display:flex;flex-direction:column;gap:5px;background:#fafafa}
+.expr-chip{padding:5px 10px;background:#fff;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;text-align:center}
+.expr-chip.placed-correct{border-color:var(--green);background:var(--green-l)}
+.expr-chip.placed-wrong{border-color:var(--red);background:var(--red-l)}
+.expr-pool{display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:#f0fdfa;border-radius:10px;margin-bottom:12px;min-height:48px}
+.pool-chip{padding:5px 13px;background:#fff;border:2px solid var(--border);border-radius:100px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.pool-chip:hover{border-color:var(--teal);background:var(--teal-l)}
+.pool-chip.placed{opacity:.3;pointer-events:none}
+
+/* MEDICINE LABEL */
+.med-label{background:#fff;border:3px solid var(--teal);border-radius:14px;padding:20px 22px;font-size:13px;line-height:1.9}
+.med-label .med-title{font-size:16px;font-weight:900;color:var(--teal);margin-bottom:10px;border-bottom:2px solid var(--teal-l);padding-bottom:8px}
+.med-row{margin-bottom:6px}
+.med-row strong{color:var(--rose)}
+.med-warning{background:var(--red-l);color:var(--red);border-radius:8px;padding:8px 12px;margin-top:8px;font-weight:700;font-size:12px}
+
+/* FILL */
+.fill-s{font-size:14px;line-height:2.6;padding:14px 18px;background:#f0fdfa;border-radius:10px;border-left:4px solid var(--teal);margin-bottom:10px}
+.blank{display:inline-block;border:none;border-bottom:2px solid var(--teal);background:transparent;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--teal);width:130px;padding:2px 4px;outline:none;text-align:center;transition:all .2s}
+.blank.ok{border-bottom-color:var(--green);color:var(--green);background:var(--green-l);border-radius:4px}
+.blank.bad{border-bottom-color:var(--red);color:var(--red)}
+textarea.ans-area{width:100%;border:2px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:13px;outline:none;resize:vertical;margin-top:4px}
+textarea.ans-area:focus{border-color:var(--teal)}
+
+/* MATCH */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:550px){.match-grid{grid-template-columns:1fr}}
+.match-col h4{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px}
+.match-item{padding:9px 13px;border-radius:9px;border:2px solid var(--border);cursor:pointer;font-size:13px;font-weight:600;background:#fff;margin-bottom:7px;transition:all .2s;user-select:none}
+.match-item:hover{border-color:var(--teal);background:var(--teal-l)}
+.match-item.selected{border-color:var(--amber);background:var(--amber-l)}
+.match-item.correct{border-color:var(--green);background:var(--green-l);color:var(--green);pointer-events:none}
+.match-item.wrong{border-color:var(--red);background:var(--red-l);animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* SORT */
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:#f0fdfa;border-radius:10px;min-height:48px;margin-bottom:10px}
+.wchip{padding:5px 12px;background:#fff;border:2px solid var(--border);border-radius:100px;font-size:13px;font-weight:700;cursor:pointer;user-select:none;transition:all .2s}
+.wchip:hover{border-color:var(--teal);background:var(--teal-l)}
+.wchip.used{opacity:.3;pointer-events:none}
+.sort-tgt{min-height:44px;border:2px dashed var(--border);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff}
+.placed{padding:4px 12px;background:var(--teal-l);color:var(--teal);border-radius:100px;font-size:12px;font-weight:700;cursor:pointer}
+
+/* QUIZ */
+.quiz-item{margin-bottom:16px}
+.quiz-q{font-size:14px;font-weight:700;margin-bottom:8px}
+.quiz-opts{display:flex;flex-direction:column;gap:6px}
+.quiz-opt{padding:9px 13px;border:2px solid var(--border);border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;background:#fff;transition:all .2s}
+.quiz-opt:hover:not(.disabled){border-color:var(--teal);background:var(--teal-l)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.quiz-opt.incorrect{border-color:var(--red);background:var(--red-l);color:var(--red)}
+.quiz-opt.disabled{pointer-events:none}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:100px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;border:none;cursor:pointer;transition:all .2s}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:#0f766e;transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--border)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.score-b{display:inline-flex;align-items:center;gap:6px;background:var(--green-l);color:var(--green);padding:7px 18px;border-radius:100px;font-weight:800;font-size:14px;margin:8px 0}
+.result-msg{padding:11px 15px;border-radius:9px;font-weight:700;font-size:14px;margin-top:10px}
+.result-msg.ok{background:var(--green-l);color:var(--green)}
+.result-msg.bad{background:var(--red-l);color:var(--red)}
+.prog-wrap{background:var(--border);border-radius:100px;height:5px;margin-bottom:18px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:100px;transition:width .5s}
+
+/* ROLEPLAY */
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:600px){.rp-grid{grid-template-columns:1fr}}
+.rp-col{border-radius:12px;padding:16px;border:2px solid var(--border)}
+.rp-patient{background:#f0fdfa;border-color:#99f6e4}
+.rp-receptionist{background:#fdf4ff;border-color:#e9d5ff}
+.rp-col h4{font-size:14px;font-weight:800;margin-bottom:10px}
+.rp-patient h4{color:var(--teal)}
+.rp-receptionist h4{color:var(--violet)}
+.rp-col ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.rp-col li{padding:6px 10px;background:rgba(255,255,255,.7);border-radius:8px}
+
+.hw-box{background:linear-gradient(135deg,#fafaf9,#f0fdfa);border-radius:12px;padding:16px 20px;margin-bottom:16px;border-left:5px solid var(--amber)}
+.hw-box h4{font-size:14px;font-weight:800;color:var(--amber);margin-bottom:10px}
+
+@media(max-width:600px){.vfc-grid{grid-template-columns:repeat(2,1fr)}.section{padding:18px 12px}.body-map-wrap{flex-direction:column;align-items:center}.body-svg-container svg{max-width:100%}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📘 Lesson 10 · A1 → A2 · Cluster 2: Daily Survival</div>
+  <h1>🩺 Body & Health</h1>
+  <p>Symptoms · Doctor's appointment · Medicine label · Pharmacy</p>
+  <div class="hero-pills">
+    <span>⏱ 90 minutes</span><span>🎯 Listening · Speaking</span><span>👤 1–2 students</span>
+  </div>
+  <div class="objectives">
+    <strong>🎯 By the end, you can…</strong><br>
+    ✅ Name body parts & describe symptoms clearly<br>
+    ✅ Book a doctor's appointment by phone<br>
+    ✅ Describe symptoms to a doctor / pharmacist<br>
+    ✅ Understand basic medicine label instructions<br>
+    ✅ Ask: "How often?", "With food?", "Side effects?"
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('warmup',this)">🔥 Warm Up</button>
+  <button class="nav-btn" onclick="showSection('keylang',this)">📖 Key Language</button>
+  <button class="nav-btn" onclick="showSection('vocab',this)">🗂 Từ mới</button>
+  <button class="nav-btn" onclick="showSection('listening',this)">🎧 Listen</button>
+  <button class="nav-btn" onclick="showSection('medlabel',this)">💊 Medicine Label</button>
+  <button class="nav-btn" onclick="showSection('speaking',this)">🗣️ Speak</button>
+  <button class="nav-btn" onclick="showSection('activities',this)">🎮 Activities</button>
+  <button class="nav-btn" onclick="showSection('homework',this)">📝 Homework</button>
+</nav>
+
+<!-- ══════════ WARMUP ══════════ -->
+<section id="warmup" class="section active">
+  <div class="sec-title">🔥 Warm Up — Body Part Treasure Hunt</div>
+  <div class="sec-sub">Click on the body part the prompt is asking for!</div>
+
+  <div class="card">
+    <div class="bm-prompt" id="bm-prompt-box">
+      <div class="bm-label">Find this body part:</div>
+      <div class="bm-word" id="bm-word">Loading...</div>
+    </div>
+
+    <div class="body-map-wrap">
+      <div class="body-svg-container">
+        <svg width="220" height="420" viewBox="0 0 220 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- head -->
+          <ellipse class="body-part" id="bp-head" cx="110" cy="45" rx="32" ry="36"/>
+          <!-- hair -->
+          <path class="body-part" id="bp-hair" d="M 78 35 Q 110 5 142 35 L 142 28 Q 110 10 78 28 Z"/>
+          <!-- eyes -->
+          <circle class="body-part" id="bp-eye" cx="98" cy="40" r="4"/>
+          <circle class="body-part" id="bp-eye2" cx="122" cy="40" r="4"/>
+          <!-- nose -->
+          <ellipse class="body-part" id="bp-nose" cx="110" cy="50" rx="4" ry="6"/>
+          <!-- mouth -->
+          <ellipse class="body-part" id="bp-mouth" cx="110" cy="62" rx="10" ry="4"/>
+          <!-- ears -->
+          <ellipse class="body-part" id="bp-ear" cx="78" cy="45" rx="6" ry="10"/>
+          <ellipse class="body-part" id="bp-ear2" cx="142" cy="45" rx="6" ry="10"/>
+          <!-- neck -->
+          <rect class="body-part" id="bp-neck" x="98" y="78" width="24" height="14"/>
+          <!-- chest -->
+          <rect class="body-part" id="bp-chest" x="75" y="92" width="70" height="50" rx="8"/>
+          <!-- stomach -->
+          <rect class="body-part" id="bp-stomach" x="80" y="142" width="60" height="40" rx="8"/>
+          <!-- arms -->
+          <rect class="body-part" id="bp-arm" x="40" y="95" width="30" height="100" rx="14"/>
+          <rect class="body-part" id="bp-arm2" x="150" y="95" width="30" height="100" rx="14"/>
+          <!-- hands -->
+          <circle class="body-part" id="bp-hand" cx="55" cy="205" r="16"/>
+          <circle class="body-part" id="bp-hand2" cx="165" cy="205" r="16"/>
+          <!-- legs -->
+          <rect class="body-part" id="bp-leg" x="80" y="182" width="26" height="110" rx="12"/>
+          <rect class="body-part" id="bp-leg2" x="114" y="182" width="26" height="110" rx="12"/>
+          <!-- knees -->
+          <circle class="body-part" id="bp-knee" cx="93" cy="240" r="13"/>
+          <circle class="body-part" id="bp-knee2" cx="127" cy="240" r="13"/>
+          <!-- feet -->
+          <ellipse class="body-part" id="bp-foot" cx="90" cy="300" rx="20" ry="10"/>
+          <ellipse class="body-part" id="bp-foot2" cx="130" cy="300" rx="20" ry="10"/>
+          <!-- back label (overlapping chest, separate target) -->
+          <rect class="body-part" id="bp-back" x="75" y="92" width="70" height="50" rx="8" opacity="0" />
+        </svg>
+      </div>
+
+      <div class="bm-side">
+        <div style="font-size:13px;font-weight:800;color:var(--teal);margin-bottom:8px;">🎯 Find all body parts:</div>
+        <div class="bm-list" id="bm-list"></div>
+        <div id="bm-final" style="display:none;margin-top:14px;">
+          <div class="score-b" id="bm-score">🏆 0/0</div>
+          <button class="btn btn-ghost" style="margin-left:8px;" onclick="initBodyMap()">🔄 Play again</button>
+        </div>
+        <div id="bm-feedback" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:800;margin-bottom:14px;">💬 Discussion Questions</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="background:#f0fdfa;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--teal);">1. Do you have a healthy diet?</div>
+      <div style="background:#f0fdfa;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--teal);">2. What exercise do you do?</div>
+      <div style="background:#f0fdfa;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--teal);">3. Do you often feel stressed?</div>
+      <div style="background:#f0fdfa;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--teal);">4. Have you ever been in the hospital?</div>
+      <div style="background:#f0fdfa;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--teal);">5. Do you get hay fever in summer?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ KEY LANGUAGE ══════════ -->
+<section id="keylang" class="section">
+  <div class="sec-title">📖 Key Language</div>
+  <div class="sec-sub">Body parts · Symptoms · Common expressions · Booking & pharmacy phrases</div>
+
+  <div class="part-tabs">
+    <button class="part-tab active" onclick="showPart('kl-body',this)">🫀 Body Parts</button>
+    <button class="part-tab" onclick="showPart('kl-symptoms',this)">🤒 Symptoms</button>
+    <button class="part-tab" onclick="showPart('kl-feel',this)">💬 How do you feel?</button>
+    <button class="part-tab" onclick="showPart('kl-keysent',this)">📅 Key Sentences</button>
+  </div>
+
+  <div class="part-panel active" id="kl-body">
+    <div class="g-box g-teal">
+      <h3>🫀 Body Parts</h3>
+      <div class="g-rule"><strong>Head & Face:</strong> mouth, hair, eye, nose, tooth/teeth, ear, lip, neck</div>
+      <div class="g-rule"><strong>Arm & Leg:</strong> shoulder, nail, thumb, finger, hand, arm, leg, knee, foot/feet, toe</div>
+      <div class="g-rule"><strong>Rest of body:</strong> skin, chest, side, stomach, back, waist, hip</div>
+      <div class="g-rule"><strong>Inside the body:</strong> heart, brain, blood</div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:800;margin-bottom:10px;color:var(--teal);">🔊 Pronunciation Problems</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px;">
+        <span style="background:var(--teal-l);padding:5px 12px;border-radius:100px;font-weight:700;">eye /aɪ/</span>
+        <span style="background:var(--teal-l);padding:5px 12px;border-radius:100px;font-weight:700;">knee /niː/</span>
+        <span style="background:var(--teal-l);padding:5px 12px;border-radius:100px;font-weight:700;">stomach /ˈstʌmək/</span>
+        <span style="background:var(--teal-l);padding:5px 12px;border-radius:100px;font-weight:700;">heart /hɑːt/</span>
+        <span style="background:var(--teal-l);padding:5px 12px;border-radius:100px;font-weight:700;">blood /blʌd/</span>
+        <span style="background:var(--teal-l);padding:5px 12px;border-radius:100px;font-weight:700;">foot /fʊt/</span>
+        <span style="background:var(--teal-l);padding:5px 12px;border-radius:100px;font-weight:700;">tooth /tuːθ/</span>
+      </div>
+    </div>
+
+    <div class="g-box g-amber">
+      <h3 style="color:var(--amber);">⚠️ Singular & Plurals + Common Mistakes</h3>
+      <div class="g-rule">one <span class="g-hl">foot</span> → two <span class="g-hl">feet</span> &nbsp;|&nbsp; one <span class="g-hl">tooth</span> → two <span class="g-hl">teeth</span></div>
+      <div class="g-rule"><span class="g-hl">Hair</span> is singular: "My hair is very long — I must cut it soon."</div>
+      <div class="g-rule">Use <span class="g-hl">my / your / his / her</span> with body parts!<br>
+        ✅ Katie is washing <strong>her</strong> hair. &nbsp; ❌ Jane is washing <em>the</em> hair.<br>
+        ✅ I have a pain in <strong>my</strong> leg. &nbsp; ❌ I have a pain in <em>the</em> leg.</div>
+    </div>
+  </div>
+
+  <div class="part-panel" id="kl-symptoms">
+    <div class="card" style="padding:0;overflow:auto;">
+      <table class="dual-table">
+        <thead>
+          <tr><th class="th-body" colspan="2">🫀 Body Parts</th><th class="th-sym" colspan="2">🤒 Symptoms</th></tr>
+          <tr><th class="th-body" style="font-size:11px;">English</th><th class="th-body" style="font-size:11px;">Vietnamese</th><th class="th-sym" style="font-size:11px;">Symptom</th><th class="th-sym" style="font-size:11px;">Vietnamese</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>head</strong></td><td>đầu</td><td><strong>headache</strong></td><td>đau đầu</td></tr>
+          <tr><td><strong>throat</strong></td><td>họng</td><td><strong>sore throat</strong></td><td>đau họng</td></tr>
+          <tr><td><strong>chest</strong></td><td>ngực</td><td><strong>fever</strong></td><td>sốt</td></tr>
+          <tr><td><strong>stomach</strong></td><td>bụng / dạ dày</td><td><strong>cough</strong></td><td>ho</td></tr>
+          <tr><td><strong>back</strong></td><td>lưng</td><td><strong>runny nose</strong></td><td>sổ mũi</td></tr>
+          <tr><td><strong>arm</strong></td><td>cánh tay</td><td><strong>nausea</strong></td><td>buồn nôn</td></tr>
+          <tr><td><strong>leg</strong></td><td>chân</td><td><strong>dizziness</strong></td><td>chóng mặt</td></tr>
+          <tr><td><strong>knee</strong></td><td>đầu gối</td><td><strong>chest pain</strong></td><td>đau ngực</td></tr>
+          <tr><td><strong>eye</strong></td><td>mắt</td><td><strong>rash</strong></td><td>phát ban</td></tr>
+          <tr><td><strong>ear</strong></td><td>tai</td><td><strong>swollen</strong></td><td>sưng</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="part-panel" id="kl-feel">
+    <div class="g-box g-teal">
+      <h3>💬 "How are you today?"</h3>
+      <div class="g-rule">😊 <strong>I'm very well, thanks.</strong> / <strong>I'm fine, thanks.</strong></div>
+      <div class="g-rule">😐 <strong>I don't feel very well. I must go home and rest.</strong> <em>(probably OK tomorrow)</em></div>
+      <div class="g-rule">😣 <strong>I feel ill. Can you get a doctor, please?</strong> <em>(maybe serious)</em></div>
+      <div class="g-rule">🤢 <strong>That fish was bad. I think I'm going to be sick!</strong> <em>(want to vomit)</em></div>
+    </div>
+
+    <div class="g-box g-amber">
+      <h3 style="color:var(--amber);">🤒 Everyday Problems</h3>
+      <div class="g-rule">Have you got an aspirin? I've got a <span class="g-hl">headache</span> /ˈhedeɪk/.</div>
+      <div class="g-rule">I've got a <span class="g-hl">toothache</span> /ˈtuːθeɪk/. I need to go to the dentist.</div>
+      <div class="g-rule">I'm going to bed with a hot drink. I've got a <span class="g-hl">cold</span>.</div>
+    </div>
+
+    <div class="g-box" style="background:linear-gradient(135deg,#fdf4ff,#fce7f3);border-left:5px solid var(--violet);">
+      <h3 style="color:var(--violet);">🌼 Long-term & Serious Illnesses</h3>
+      <div class="g-rule">I get <span class="g-hl">hay fever</span> every summer, from flowers and grass. I <span class="g-hl">sneezed</span> /sniːz/ all day.</div>
+      <div class="g-rule">My little brother has <span class="g-hl">asthma</span> /ˈæsmə/; sometimes he can't breathe.</div>
+      <div class="g-rule">In some countries, mosquitoes can give people <span class="g-hl">malaria</span> /məˈleəriə/.</div>
+      <div class="g-rule">The drinking water was bad, and many children had <span class="g-hl">cholera</span> /ˈkɒlərə/.</div>
+      <div class="g-rule">Every year <span class="g-hl">cancer</span> /ˈkænsə/ kills many people who smoke.</div>
+      <div class="g-rule">My father went to hospital when he had a <span class="g-hl">heart attack</span>.</div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:800;margin-bottom:10px;color:var(--teal);">💬 Expressions Practice</div>
+      <div class="chat">
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">Do you have a healthy diet?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">👤 B</div><div class="bubble bub-b">Yes, I eat lots of fruit and vegetables.</div></div>
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">Do you exercise?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">👤 B</div><div class="bubble bub-b">Yes, I like swimming, jogging, and cycling. They're really good for you.</div></div>
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">I feel stressed!</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">👤 B</div><div class="bubble bub-b">Do you? You need to relax more and don't panic about work!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part-panel" id="kl-keysent">
+    <div style="font-size:14px;font-weight:800;margin-bottom:10px;color:var(--teal);">📅 Key Sentences for Health Situations</div>
+    <div class="ks-grid">
+      <div class="ks-card ks-booking">
+        <h4>📅 Booking</h4>
+        <ul>
+          <li>"I'd like to make an appointment."</li>
+          <li>"Is it urgent?"</li>
+          <li>"Is the doctor available [day]?"</li>
+          <li>"Can I see a female/male doctor?"</li>
+          <li>"What is the address?"</li>
+          <li>"Do I need a referral?"</li>
+        </ul>
+      </div>
+      <div class="ks-card ks-doctor">
+        <h4>🩺 With Doctor</h4>
+        <ul>
+          <li>"I have a [symptom]."</li>
+          <li>"My [body part] hurts."</li>
+          <li>"It started [X] days ago."</li>
+          <li>"The pain is sharp / dull / constant."</li>
+          <li>"I also have a [symptom]."</li>
+          <li>"I'm allergic to [medicine]."</li>
+        </ul>
+      </div>
+      <div class="ks-card ks-pharmacy">
+        <h4>💊 At Pharmacy</h4>
+        <ul>
+          <li>"I have a prescription."</li>
+          <li>"How often do I take this?"</li>
+          <li>"Should I take it with food?"</li>
+          <li>"How many tablets per day?"</li>
+          <li>"Are there side effects?"</li>
+          <li>"Can I take this while pregnant / driving?"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VOCAB ══════════ -->
+<section id="vocab" class="section">
+  <div class="sec-title">🗂 Từ mới — Vocabulary</div>
+  <div class="sec-sub">Click cards to flip — symptoms, body parts & medical terms.</div>
+  <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px;">👆 Click a card to flip</p>
+  <div class="vfc-grid" id="vfc-grid"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+    <button class="btn btn-ghost" onclick="flipAll(true)">👁 Reveal all</button>
+    <button class="btn btn-ghost" onclick="flipAll(false)">🔄 Reset</button>
+  </div>
+  <div class="search-bar"><input type="text" placeholder="🔍 Search word…" oninput="filterVocab(this.value)"></div>
+  <div class="card" style="padding:0;overflow:auto;">
+    <table class="vtable">
+      <thead><tr><th>Word</th><th>Pronunciation</th><th>Type</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody id="vtbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════ LISTENING ══════════ -->
+<section id="listening" class="section">
+  <div class="sec-title">🎧 Listen — Conversations</div>
+  <div class="sec-sub">Listen to two conversations about health</div>
+
+  <div class="part-tabs">
+    <button class="part-tab active" onclick="showPart('lst-1',this)">🤒 Convo 1: Health Problem</button>
+    <button class="part-tab" onclick="showPart('lst-2',this)">📅 Convo 2: Appointment</button>
+  </div>
+
+  <div class="part-panel active" id="lst-1">
+    <div class="card">
+      <div class="audio-card">
+        <div style="font-size:36px;margin-bottom:6px;">🎧</div>
+        <div style="font-weight:700;font-size:14px;">SE_L9_Convo1.mp3</div>
+        <a href="#" class="audio-btn">▶️ Open audio</a>
+      </div>
+
+      <div class="chat">
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">What's the matter?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">👤 B</div><div class="bubble bub-b">I don't feel very well. I've got a bad cough.</div></div>
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">Oh, dear. I'm sorry to hear that.</div></div>
+        <div style="margin:6px 0;"></div>
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">What's wrong?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">👤 B</div><div class="bubble bub-b">My back aches.</div></div>
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">Ah, poor you!</div></div>
+        <div style="margin:6px 0;"></div>
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">Are you feeling OK?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">👤 B</div><div class="bubble bub-b">Not really. I think I've got a cold.</div></div>
+        <div><div class="bub-label">👤 A</div><div class="bubble bub-a">I hope you feel better soon.</div></div>
+      </div>
+
+      <div style="font-size:14px;font-weight:800;margin-bottom:10px;color:var(--teal);">✏️ Sort the expressions into 3 columns</div>
+      <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">Click an expression below, then click the correct column to place it.</p>
+      <div class="expr-pool" id="expr-pool"></div>
+      <div class="expr-cats">
+        <div class="expr-col expr-ask"><div class="expr-header">Asking about health</div><div class="expr-body" id="expr-ask" onclick="dropExpr('ask',event)"></div></div>
+        <div class="expr-col expr-explain"><div class="expr-header">Explaining a health problem</div><div class="expr-body" id="expr-explain" onclick="dropExpr('explain',event)"></div></div>
+        <div class="expr-col expr-sympathy"><div class="expr-header">Showing sympathy</div><div class="expr-body" id="expr-sympathy" onclick="dropExpr('sympathy',event)"></div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-teal" onclick="checkExpr()">✅ Check</button>
+        <button class="btn btn-ghost" onclick="buildExpr()">🔄 Reset</button>
+      </div>
+      <div id="expr-result" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="part-panel" id="lst-2">
+    <div class="card">
+      <div class="audio-card">
+        <div style="font-size:36px;margin-bottom:6px;">🎧</div>
+        <div style="font-weight:700;font-size:14px;">SE_L9_Convo2.mp3</div>
+        <a href="#" class="audio-btn">▶️ Open audio</a>
+      </div>
+
+      <div class="chat">
+        <div><div class="bub-label">🧑 Patient</div><div class="bubble bub-a">When can I see Dr. Know?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">🏥 Receptionist</div><div class="bubble bub-b">He won't be free until tomorrow.</div></div>
+        <div><div class="bub-label">🧑 Patient</div><div class="bubble bub-a">Can I make an appointment?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">🏥 Receptionist</div><div class="bubble bub-b">Sure. How about tomorrow at ten o'clock?</div></div>
+        <div><div class="bub-label">🧑 Patient</div><div class="bubble bub-a">Can you make it at nine?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">🏥 Receptionist</div><div class="bubble bub-b">I'll check to see if he's available. I'm sorry but he's tied up until ten o'clock.</div></div>
+        <div><div class="bub-label">🧑 Patient</div><div class="bubble bub-a">Well, can't you squeeze me in, somehow?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">🏥 Receptionist</div><div class="bubble bub-b">I'm afraid not. How about after lunch?</div></div>
+        <div><div class="bub-label">🧑 Patient</div><div class="bubble bub-a">Will one o'clock be all right?</div></div>
+        <div style="align-self:flex-end"><div class="bub-label" style="text-align:right">🏥 Receptionist</div><div class="bubble bub-b">That's perfect. Thank you.</div></div>
+      </div>
+
+      <div style="font-size:14px;font-weight:800;margin-bottom:10px;color:var(--teal);">✏️ Answer the Questions</div>
+      <div id="convo2-qs"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-teal" onclick="checkConvo2()">✅ Check (show model answers)</button>
+        <button class="btn btn-ghost" onclick="resetConvo2()">🔄 Reset</button>
+      </div>
+      <div id="convo2-result" style="margin-top:10px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MEDICINE LABEL ══════════ -->
+<section id="medlabel" class="section">
+  <div class="sec-title">💊 Read a Medicine Label</div>
+  <div class="sec-sub">Read carefully and answer the questions</div>
+
+  <div class="card">
+    <div class="med-label">
+      <div class="med-title">💊 AMOXICILLIN 500mg</div>
+      <div class="med-row"><strong>Patient:</strong> MARIA SANTOS</div>
+      <div class="med-row"><strong>Prescribed by:</strong> Dr. A. Singh &nbsp; <strong>Date:</strong> 10/06/2025</div>
+      <div class="med-row"><strong>DOSAGE:</strong> One (1) capsule — THREE times daily</div>
+      <div class="med-row"><strong>WHEN:</strong> Take WITH food or milk</div>
+      <div class="med-row"><strong>DURATION:</strong> Take for 7 days. Complete the full course.</div>
+      <div class="med-warning">⚠️ WARNING: Do NOT drink alcohol while taking this medicine.</div>
+      <div class="med-row" style="margin-top:8px;"><strong>SIDE EFFECTS:</strong> May cause nausea, dizziness, or diarrhoea.</div>
+      <div class="med-warning">🚫 ALLERGY: Do NOT take if allergic to penicillin.</div>
+      <div class="med-row" style="margin-top:8px;"><strong>STORAGE:</strong> Keep below 25°C. Keep out of reach of children.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:800;margin-bottom:6px;">✏️ Questions — say the answers out loud, then write them</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Answer in full sentences. Try saying it aloud first!</p>
+    <div id="med-qs"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-teal" onclick="checkMedQ()">✅ Check (show model answers)</button>
+      <button class="btn btn-ghost" onclick="resetMedQ()">🔄 Reset</button>
+    </div>
+    <div id="med-result" style="margin-top:10px;"></div>
+  </div>
+</section>
+
+<!-- ══════════ SPEAKING ══════════ -->
+<section id="speaking" class="section">
+  <div class="sec-title">🗣️ Speak!</div>
+  <div class="sec-sub">Point & Say · Book an Appointment · At the Pharmacy</div>
+
+  <div class="part-tabs">
+    <button class="part-tab active" onclick="showPart('sp-point',this)">👉 Point & Say</button>
+    <button class="part-tab" onclick="showPart('sp-book',this)">📞 Book Appointment</button>
+    <button class="part-tab" onclick="showPart('sp-pharmacy',this)">💊 At the Pharmacy</button>
+  </div>
+
+  <div class="part-panel active" id="sp-point">
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;">👉 Activity A — Point & Say: Symptoms (3 min)</div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Teacher points to a body part or shows a symptom word. Student says a full sentence.</p>
+      <div style="background:var(--teal-l);border-radius:10px;padding:14px 18px;margin-bottom:12px;border-left:4px solid var(--teal);">
+        <strong style="font-size:13px;color:var(--teal);">📋 Frame:</strong><br>
+        <em style="font-size:14px;">"I have a [symptom]. My [body part] hurts. It started [when]."</em>
+      </div>
+      <div style="background:var(--green-l);border-radius:10px;padding:14px 18px;border-left:4px solid var(--green);">
+        <strong style="font-size:13px;color:var(--green);">📌 Example:</strong><br>
+        <em style="font-size:14px;">"I have a sore throat and a headache. My throat hurts when I swallow. It started two days ago."</em>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--teal);">🎲 Random prompt generator</div>
+        <div style="background:#f0fdfa;border-radius:10px;padding:18px;text-align:center;">
+          <div id="prompt-display" style="font-size:18px;font-weight:800;color:var(--teal);margin-bottom:14px;">Click "New prompt" to start!</div>
+          <button class="btn btn-teal" onclick="newPrompt()">🎲 New prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part-panel" id="sp-book">
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;">📞 Activity B — Book a Doctor's Appointment (8 min)</div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Student calls the clinic. Teacher is the receptionist.</p>
+      <div class="rp-grid">
+        <div class="rp-col rp-patient">
+          <h4>📞 Student — Patient</h4>
+          <p style="font-size:12px;margin-bottom:8px;"><strong>Your symptoms:</strong> You have a cough and fever for 4 days. You also have chest pain when you breathe deeply.</p>
+          <ul>
+            <li>Call and ask to book an appointment.</li>
+            <li>Explain your symptoms.</li>
+            <li>Say how long you have felt this way.</li>
+            <li>Ask if it is urgent.</li>
+            <li>Confirm the date, time, and address.</li>
+            <li>Give your name and Medicare number: <strong>9876 543 21</strong>.</li>
+          </ul>
+        </div>
+        <div class="rp-col rp-receptionist">
+          <h4>🏥 Teacher — Receptionist</h4>
+          <p style="font-size:12px;margin-bottom:8px;"><strong>Available slots:</strong></p>
+          <ul>
+            <li>Today 4:30 pm — Dr. Chen (female)</li>
+            <li>Tomorrow 9:00 am — Dr. Singh (male)</li>
+            <li>Tomorrow 2:00 pm — Dr. Chen (female)</li>
+            <li>Ask: urgent or general check-up?</li>
+            <li>Offer available appointment times.</li>
+            <li>Ask for name, date of birth, Medicare number.</li>
+            <li>Confirm appointment details clearly.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part-panel" id="sp-pharmacy">
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;">💊 Activity C — At the Pharmacy (9 min)</div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Use the medicine label from Part 4. Student has just collected the prescription. Teacher is the pharmacist.</p>
+      <div style="background:var(--amber-l);border-radius:10px;padding:14px 18px;margin-bottom:14px;border-left:4px solid var(--amber);">
+        <strong style="font-size:13px;color:var(--amber);">📋 Student asks AT LEAST 4 of these questions:</strong>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+        <div style="background:#f0fdfa;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;color:var(--teal);">How many tablets do I take each day?</div>
+        <div style="background:#f0fdfa;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;color:var(--teal);">Should I take it with food or water?</div>
+        <div style="background:#f0fdfa;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;color:var(--teal);">How long do I take it for?</div>
+        <div style="background:#f0fdfa;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;color:var(--teal);">What are the side effects?</div>
+        <div style="background:#f0fdfa;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;color:var(--teal);">Can I drink alcohol while taking this?</div>
+        <div style="background:#f0fdfa;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;color:var(--teal);">What happens if I miss a dose?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--green-l),#f0fdf4);">
+    <div style="font-size:15px;font-weight:800;margin-bottom:12px;">✅ Wrap Up — Can you do these?</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:700;"><input type="checkbox" style="width:18px;height:18px;accent-color:var(--green);"> Describe 3 symptoms in complete sentences.</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:700;"><input type="checkbox" style="width:18px;height:18px;accent-color:var(--green);"> Book a doctor's appointment by phone.</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:700;"><input type="checkbox" style="width:18px;height:18px;accent-color:var(--green);"> Tell a doctor: what hurts, where, and how long.</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:700;"><input type="checkbox" style="width:18px;height:18px;accent-color:var(--green);"> Read a medicine label and answer 3 questions.</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:700;"><input type="checkbox" style="width:18px;height:18px;accent-color:var(--green);"> Ask a pharmacist: frequency, food, side effects.</label>
+    </div>
+    <div style="margin-top:14px;background:var(--red-l);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--red);">
+      ⚠️ <strong>Important reminder:</strong> This lesson gives you language tools to communicate in health situations. Always follow the advice of your real doctor or pharmacist. If you are unsure about a medicine or treatment, ask a health professional.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACTIVITIES ══════════ -->
+<section id="activities" class="section">
+  <div class="sec-title">🎮 Activities</div>
+  <div class="sec-sub">Fill in blanks · Match · Sort · Quiz</div>
+
+  <div class="act-tabs">
+    <button class="act-tab active" onclick="showAct('fill-act',this)">✏️ Fill Blanks</button>
+    <button class="act-tab" onclick="showAct('match-act',this)">🔗 Match</button>
+    <button class="act-tab" onclick="showAct('sort-act',this)">🔀 Sort</button>
+    <button class="act-tab" onclick="showAct('quiz-act',this)">❓ Quiz</button>
+  </div>
+
+  <div class="act-panel active" id="act-fill-act">
+    <div class="card">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">✏️ Complete the sentences</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Fill in with the correct word.</p>
+      <div id="fill-act-qs"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-teal" onclick="checkFillAct()">✅ Check</button>
+        <button class="btn btn-ghost" onclick="resetFillAct()">🔄 Reset</button>
+      </div>
+      <div id="fill-act-result" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="act-panel" id="act-match-act">
+    <div class="card">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">🔗 Match symptom → meaning</h3>
+      <div id="match-score" style="margin-bottom:10px;"></div>
+      <div class="match-grid">
+        <div><h4>🔤 Word</h4><div id="match-words"></div></div>
+        <div><h4>📖 Meaning</h4><div id="match-defs"></div></div>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:10px;" onclick="initMatch()">🔄 New round</button>
+    </div>
+  </div>
+
+  <div class="act-panel" id="act-sort-act">
+    <div class="card">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">🔀 Rearrange into sentences</h3>
+      <div id="sort-qs"></div>
+    </div>
+  </div>
+
+  <div class="act-panel" id="act-quiz-act">
+    <div class="card">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:14px;">❓ Quiz</h3>
+      <div class="prog-wrap"><div class="prog-fill" id="quiz-prog" style="width:0%"></div></div>
+      <div id="quiz-items"></div>
+      <div id="quiz-total" style="margin-top:14px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOMEWORK ══════════ -->
+<section id="homework" class="section">
+  <div class="sec-title">📝 Homework</div>
+  <div class="sec-sub">Complete after class</div>
+
+  <div class="hw-box">
+    <h4>📌 Task 1: Complete with the correct body part / symptom</h4>
+    <div id="hw1-qs"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-teal" onclick="checkHw1()">✅ Check</button>
+      <button class="btn btn-ghost" onclick="resetHw1()">🔄 Reset</button>
+    </div>
+    <div id="hw1-result" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="hw-box">
+    <h4>📌 Task 2: Write a phone call to book an appointment</h4>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Write a short dialogue (6–8 lines) booking an appointment. Use phrases from Key Sentences.</p>
+    <textarea id="hw2-area" rows="8" style="width:100%;padding:14px;border:2px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:14px;outline:none;resize:vertical;line-height:1.7;" placeholder="Patient: I'd like to make an appointment...
+Receptionist: ..." onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'" oninput="countWords()"></textarea>
+    <div style="text-align:right;margin-top:4px;font-size:12px;color:var(--muted);"><span id="wc">0</span> words</div>
+  </div>
+
+  <div class="hw-box">
+    <h4>📌 Task 3: Quick Quiz</h4>
+    <div id="hw3-quiz"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-teal" onclick="checkHw3()">✅ Check</button>
+      <button class="btn btn-ghost" onclick="buildHw3()">🔄 Reset</button>
+    </div>
+    <div id="hw3-result" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="hw-box">
+    <h4>🔁 Revise Vocabulary</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin-top:6px;">
+      <span style="background:var(--teal-l);color:var(--teal);padding:5px 12px;border-radius:100px;font-weight:700;">10 body parts</span>
+      <span style="background:var(--rose-l);color:var(--rose);padding:5px 12px;border-radius:100px;font-weight:700;">10 symptoms</span>
+      <span style="background:var(--violet-l);color:var(--violet);padding:5px 12px;border-radius:100px;font-weight:700;">key sentences for doctor</span>
+      <span style="background:var(--amber-l);color:var(--amber);padding:5px 12px;border-radius:100px;font-weight:700;">medicine label vocabulary</span>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── DATA ──
+const vocabData=[
+  {w:'headache',p:'/ˈhedeɪk/',t:'noun',m:'Đau đầu',ex:"I've got a headache. Have you got an aspirin?"},
+  {w:'toothache',p:'/ˈtuːθeɪk/',t:'noun',m:'Đau răng',ex:"I've got a toothache. I need to go to the dentist."},
+  {w:'sore throat',p:'/sɔː θrəʊt/',t:'phrase',m:'Đau họng',ex:'I have a sore throat and a headache.'},
+  {w:'cough',p:'/kɒf/',t:'noun',m:'Ho',ex:"I've got a bad cough."},
+  {w:'fever',p:'/ˈfiːvər/',t:'noun',m:'Sốt',ex:'I have a fever and feel very hot.'},
+  {w:'runny nose',p:'/ˈrʌni nəʊz/',t:'phrase',m:'Sổ mũi',ex:'I have a runny nose and I keep sneezing.'},
+  {w:'nausea',p:'/ˈnɔːziə/',t:'noun',m:'Buồn nôn',ex:'This medicine may cause nausea.'},
+  {w:'dizziness',p:'/ˈdɪzinəs/',t:'noun',m:'Chóng mặt',ex:'I feel dizziness when I stand up too fast.'},
+  {w:'rash',p:'/ræʃ/',t:'noun',m:'Phát ban',ex:'I have a red rash on my arm.'},
+  {w:'swollen',p:'/ˈswəʊlən/',t:'adj',m:'Sưng',ex:'My ankle is swollen after I fell.'},
+  {w:'sneeze',p:'/sniːz/',t:'verb',m:'Hắt hơi',ex:'I sneezed all day because of hay fever.'},
+  {w:'hay fever',p:'/heɪ ˈfiːvər/',t:'phrase',m:'Dị ứng phấn hoa',ex:'I get hay fever every summer from flowers and grass.'},
+  {w:'asthma',p:'/ˈæsmə/',t:'noun',m:'Hen suyễn',ex:'My little brother has asthma.'},
+  {w:'malaria',p:'/məˈleəriə/',t:'noun',m:'Bệnh sốt rét',ex:'Mosquitoes can give people malaria.'},
+  {w:'cholera',p:'/ˈkɒlərə/',t:'noun',m:'Bệnh tả',ex:'Many children had cholera from bad water.'},
+  {w:'cancer',p:'/ˈkænsər/',t:'noun',m:'Bệnh ung thư',ex:'Cancer kills many people every year.'},
+  {w:'heart attack',p:'/hɑːt əˈtæk/',t:'phrase',m:'Đau tim/Nhồi máu cơ tim',ex:'My father went to hospital when he had a heart attack.'},
+  {w:'prescription',p:'/prɪˈskrɪpʃən/',t:'noun',m:'Đơn thuốc',ex:'I have a prescription from my doctor.'},
+  {w:'dosage',p:'/ˈdəʊsɪdʒ/',t:'noun',m:'Liều lượng',ex:'The dosage is one capsule three times daily.'},
+  {w:'side effect',p:'/saɪd ɪˈfekt/',t:'phrase',m:'Tác dụng phụ',ex:'This medicine may have side effects like nausea.'},
+  {w:'allergic',p:'/əˈlɜːdʒɪk/',t:'adj',m:'Dị ứng (với)',ex:"I'm allergic to penicillin."},
+  {w:'appointment',p:'/əˈpɔɪntmənt/',t:'noun',m:'Lịch hẹn (khám bệnh)',ex:"I'd like to make an appointment."},
+  {w:'pharmacy',p:'/ˈfɑːməsi/',t:'noun',m:'Nhà thuốc',ex:'I collected my medicine at the pharmacy.'},
+  {w:'referral',p:'/rɪˈfɜːrəl/',t:'noun',m:'Giấy chuyển viện',ex:'Do I need a referral to see a specialist?'},
+];
+const vfcEmoji=['🤕','🦷','😣','🤧','🤒','🤧','🤢','😵','🔴','🔵','🤧','🌼','😮‍💨','🦟','🚰','🎗️','❤️‍🩹','📋','💊','⚠️','🚫','📅','🏪','📝'];
+const typeMap={noun:'t-noun',verb:'t-verb',adj:'t-adj',phrase:'t-phrase'};
+const typeLbl={noun:'Noun',verb:'Verb',adj:'Adjective',phrase:'Phrase'};
+
+// ── NAV ──
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');btn.classList.add('active');
+}
+const PART_GROUPS={
+  'kl-':['kl-body','kl-symptoms','kl-feel','kl-keysent'],
+  'lst-':['lst-1','lst-2'],
+  'sp-':['sp-point','sp-book','sp-pharmacy'],
+};
+function showPart(id,btn){
+  let groupIds=Object.values(PART_GROUPS).flat();
+  for(const g of Object.values(PART_GROUPS)){if(g.includes(id)){groupIds=g;break;}}
+  groupIds.forEach(pid=>{const el=document.getElementById(pid);if(el)el.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  btn.closest('div').querySelectorAll('.part-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function showAct(id,btn){
+  document.querySelectorAll('.act-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.act-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('act-'+id).classList.add('active');btn.classList.add('active');
+}
+
+// ── BODY MAP GAME ──
+const bodyParts=[
+  {id:'bp-head',name:'head'},{id:'bp-hair',name:'hair'},{id:'bp-eye',name:'eye'},
+  {id:'bp-nose',name:'nose'},{id:'bp-mouth',name:'mouth'},{id:'bp-ear',name:'ear'},
+  {id:'bp-neck',name:'neck'},{id:'bp-chest',name:'chest'},{id:'bp-stomach',name:'stomach'},
+  {id:'bp-arm',name:'arm'},{id:'bp-hand',name:'hand'},{id:'bp-leg',name:'leg'},
+  {id:'bp-knee',name:'knee'},{id:'bp-foot',name:'foot'},
+];
+let bmOrder=[],bmIdx=0,bmFoundCount=0;
+function initBodyMap(){
+  bmOrder=[...bodyParts].sort(()=>Math.random()-.5);
+  bmIdx=0;bmFoundCount=0;
+  document.querySelectorAll('.body-part').forEach(el=>{el.classList.remove('found','active-target');});
+  document.getElementById('bm-final').style.display='none';
+  document.getElementById('bm-feedback').innerHTML='';
+  document.getElementById('bm-prompt-box').style.display='block';
+  renderBmList();
+  nextBmTarget();
+}
+function renderBmList(){
+  document.getElementById('bm-list').innerHTML=bodyParts.map(p=>{
+    const found=bmOrder.slice(0,bmIdx).some(o=>o.name===p.name)&&document.getElementById(p.id).classList.contains('found');
+    return `<div class="bm-tag ${found?'found':'pending'}" id="bmtag-${p.name}">${found?'✅':'🔲'} ${p.name}</div>`;
+  }).join('');
+}
+function nextBmTarget(){
+  if(bmIdx>=bmOrder.length){
+    document.getElementById('bm-prompt-box').style.display='none';
+    document.getElementById('bm-final').style.display='block';
+    document.getElementById('bm-score').textContent=`🏆 ${bmFoundCount}/${bodyParts.length}`;
+    return;
+  }
+  const target=bmOrder[bmIdx];
+  document.getElementById('bm-word').textContent=target.name.toUpperCase();
+  document.getElementById('bm-feedback').innerHTML='';
+  // remove previous active highlight
+  document.querySelectorAll('.body-part.active-target').forEach(el=>el.classList.remove('active-target'));
+}
+function clickBodyPart(el,name){
+  if(bmIdx>=bmOrder.length) return;
+  if(el.classList.contains('found')) return;
+  const target=bmOrder[bmIdx].name;
+  if(name===target){
+    el.classList.add('found');
+    bmFoundCount++;
+    const tag=document.getElementById('bmtag-'+name);
+    if(tag){tag.classList.remove('pending');tag.classList.add('found');tag.innerHTML='✅ '+name;}
+    document.getElementById('bm-feedback').innerHTML=`<div class="result-msg ok">🎉 Correct! That's the ${name}.</div>`;
+    bmIdx++;
+    setTimeout(nextBmTarget,700);
+  } else {
+    el.classList.add('active-target');
+    setTimeout(()=>el.classList.remove('active-target'),400);
+    document.getElementById('bm-feedback').innerHTML=`<div class="result-msg bad">❌ Not quite! Try again — find the ${target}.</div>`;
+  }
+}
+// attach click listeners to svg
+function attachBodyClicks(){
+  bodyParts.forEach(p=>{
+    const el=document.getElementById(p.id);
+    if(el) el.addEventListener('click',()=>clickBodyPart(el,p.name));
+  });
+}
+
+// ── VFC ──
+function buildVfc(){
+  document.getElementById('vfc-grid').innerHTML=vocabData.map((v,i)=>
+    `<div class="vfc" onclick="this.classList.toggle('flipped')">
+      <div class="vfc-inner">
+        <div class="vfc-front"><div class="ve">${vfcEmoji[i]||'🩺'}</div>
+          <div class="vw">${v.w}</div><div class="vp">${v.p}</div></div>
+        <div class="vfc-back"><div class="vm">${v.m}</div><div class="vex">${v.ex}</div></div>
+      </div></div>`).join('');
+}
+function flipAll(open){document.querySelectorAll('.vfc').forEach(c=>open?c.classList.add('flipped'):c.classList.remove('flipped'));}
+function buildVtable(data){
+  document.getElementById('vtbody').innerHTML=data.map(v=>
+    `<tr><td><span class="wrd">${v.w}</span></td><td><span class="pron">${v.p}</span></td>
+    <td><span class="tbadge ${typeMap[v.t]||'t-noun'}">${typeLbl[v.t]||v.t}</span></td>
+    <td>${v.m}</td><td style="color:var(--muted);font-size:12px;">${v.ex}</td></tr>`).join('');
+}
+function filterVocab(q){buildVtable(vocabData.filter(v=>v.w.toLowerCase().includes(q.toLowerCase())||v.m.toLowerCase().includes(q.toLowerCase())));}
+
+// ── EXPRESSIONS SORT (Conversation 1) ──
+const exprItems=[
+  {text:"What's the matter?",cat:'ask'},
+  {text:"What's wrong?",cat:'ask'},
+  {text:'Are you feeling OK?',cat:'ask'},
+  {text:"I've got a bad cough.",cat:'explain'},
+  {text:'My back aches.',cat:'explain'},
+  {text:"I think I've got a cold.",cat:'explain'},
+  {text:"Oh, dear. I'm sorry to hear that.",cat:'sympathy'},
+  {text:'Ah, poor you!',cat:'sympathy'},
+  {text:'I hope you feel better soon.',cat:'sympathy'},
+];
+let exprSel=null;
+function buildExpr(){
+  exprSel=null;
+  document.getElementById('expr-result').innerHTML='';
+  const sh=[...exprItems].sort(()=>Math.random()-.5);
+  document.getElementById('expr-pool').innerHTML=sh.map((it,i)=>
+    `<div class="pool-chip" id="exprcp-${i}" data-cat="${it.cat}" onclick="selectExprChip(this)">${it.text}</div>`
+  ).join('');
+  ['ask','explain','sympathy'].forEach(c=>document.getElementById('expr-'+c).innerHTML='');
+}
+function selectExprChip(el){
+  document.querySelectorAll('#expr-pool .pool-chip').forEach(c=>c.style.border='2px solid var(--border)');
+  el.style.border='2px solid var(--teal)';el.style.background='var(--teal-l)';
+  exprSel=el;
+}
+function dropExpr(cat,e){
+  if(!exprSel) return;
+  const chip=document.createElement('div');
+  chip.className='expr-chip';chip.textContent=exprSel.textContent;chip.dataset.cat=exprSel.dataset.cat;
+  const origId=exprSel.id;
+  chip.onclick=()=>{
+    chip.remove();
+    const orig=document.getElementById(origId);
+    if(orig){orig.classList.remove('placed');orig.style.border='2px solid var(--border)';orig.style.background='';}
+  };
+  document.getElementById('expr-'+cat).appendChild(chip);
+  exprSel.classList.add('placed');exprSel.style.border='';exprSel.style.background='';
+  exprSel=null;
+}
+function checkExpr(){
+  let ok=0,total=0;
+  ['ask','explain','sympathy'].forEach(cat=>{
+    document.getElementById('expr-'+cat).querySelectorAll('.expr-chip').forEach(chip=>{
+      total++;
+      if(chip.dataset.cat===cat){ok++;chip.classList.add('placed-correct');}
+      else chip.classList.add('placed-wrong');
+    });
+  });
+  document.getElementById('expr-result').innerHTML=
+    `<div class="result-msg ${ok===total&&total===exprItems.length?'ok':'bad'}">${ok===total&&total===exprItems.length?'🎉 All correct!':'📝 Keep going!'} ${ok}/${exprItems.length} correct</div>`;
+}
+
+// ── CONVO 2 QUESTIONS ──
+const convo2Data=[
+  {q:'1. When can the patient see Dr. Know?',ans:'He won\'t be free until tomorrow.'},
+  {q:'2. What time does the receptionist first suggest for the appointment?',ans:'Tomorrow at ten o\'clock.'},
+  {q:'3. What time does the patient want? Can the patient get that time?',ans:'The patient wants nine o\'clock, but the doctor is tied up until ten — so no.'},
+  {q:'4. What is the final appointment time?',ans:'One o\'clock (after lunch).'},
+];
+function buildConvo2(){
+  document.getElementById('convo2-qs').innerHTML=convo2Data.map((item,i)=>
+    `<div style="margin-bottom:12px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">${item.q}</div>
+      <textarea class="ans-area" id="convo2-${i}" rows="2" placeholder="Your answer..."></textarea>
+      <div class="result-msg ok" id="convo2-model-${i}" style="display:none;margin-top:6px;">✅ Model answer: ${item.ans}</div>
+    </div>`).join('');
+}
+function checkConvo2(){
+  convo2Data.forEach((item,i)=>{document.getElementById('convo2-model-'+i).style.display='block';});
+  document.getElementById('convo2-result').innerHTML=`<div class="result-msg ok">✅ Model answers shown above — compare with yours!</div>`;
+}
+function resetConvo2(){
+  convo2Data.forEach((item,i)=>{
+    document.getElementById('convo2-'+i).value='';
+    document.getElementById('convo2-model-'+i).style.display='none';
+  });
+  document.getElementById('convo2-result').innerHTML='';
+}
+
+// ── MEDICINE LABEL QUESTIONS ──
+const medQData=[
+  {q:'1. How many capsules per day?',ans:'Three (3) capsules per day — one capsule, three times daily.'},
+  {q:'2. When should you take the medicine?',ans:'With food or milk.'},
+  {q:'3. How many days must you take it?',ans:'7 days — complete the full course.'},
+  {q:'4. What must you NOT drink?',ans:'Alcohol — do not drink alcohol while taking this medicine.'},
+  {q:'5. What are two possible side effects?',ans:'Nausea, dizziness, or diarrhoea (any two).'},
+  {q:'6. Who should NOT take this medicine?',ans:'People who are allergic to penicillin.'},
+];
+function buildMedQ(){
+  document.getElementById('med-qs').innerHTML=medQData.map((item,i)=>
+    `<div style="margin-bottom:12px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">${item.q}</div>
+      <textarea class="ans-area" id="med-${i}" rows="2" placeholder="Say it aloud, then write your answer..."></textarea>
+      <div class="result-msg ok" id="med-model-${i}" style="display:none;margin-top:6px;">✅ Model answer: ${item.ans}</div>
+    </div>`).join('');
+}
+function checkMedQ(){
+  medQData.forEach((item,i)=>{document.getElementById('med-model-'+i).style.display='block';});
+  document.getElementById('med-result').innerHTML=`<div class="result-msg ok">✅ Model answers shown above — compare with yours!</div>`;
+}
+function resetMedQ(){
+  medQData.forEach((item,i)=>{
+    document.getElementById('med-'+i).value='';
+    document.getElementById('med-model-'+i).style.display='none';
+  });
+  document.getElementById('med-result').innerHTML='';
+}
+
+// ── PROMPT GENERATOR ──
+const promptSymptoms=['headache','sore throat','toothache','fever','runny nose','cough','stomach ache','dizziness','a rash on my arm','back pain'];
+const promptBodyParts=['head','throat','tooth','stomach','back','knee','ear','eye','arm','chest'];
+const promptTimes=['this morning','yesterday','two days ago','last night','three days ago','this week'];
+function newPrompt(){
+  const s=promptSymptoms[Math.floor(Math.random()*promptSymptoms.length)];
+  const b=promptBodyParts[Math.floor(Math.random()*promptBodyParts.length)];
+  const t=promptTimes[Math.floor(Math.random()*promptTimes.length)];
+  document.getElementById('prompt-display').innerHTML=
+    `🤒 I have a <strong>${s}</strong>.<br>💢 My <strong>${b}</strong> hurts.<br>🕐 It started <strong>${t}</strong>.`;
+}
+
+// ── FILL ACT ──
+const fillActData=[
+  {s:'I have a pain in ___ leg. (use the correct possessive)',ans:'my'},
+  {s:'One foot, two ___.',ans:'feet'},
+  {s:"I've got a ___. I need to go to the dentist.",ans:'toothache'},
+  {s:'I get ___ every summer from flowers and grass.',ans:'hay fever'},
+  {s:"My little brother has ___; sometimes he can't breathe.",ans:'asthma'},
+  {s:'Should I take this medicine with ___?',ans:'food'},
+  {s:'I would like to make an ___.',ans:'appointment'},
+  {s:'Are there any side ___ with this medicine?',ans:'effects'},
+  {s:'I am ___ to penicillin.',ans:'allergic'},
+  {s:"My back ___. I think I slept badly.",ans:'aches'},
+];
+function buildFillAct(){
+  document.getElementById('fill-act-qs').innerHTML=fillActData.map((item,i)=>{
+    const html=item.s.replace('___',`<input class="blank" data-ans="${item.ans}" placeholder="...">`);
+    return `<div class="fill-s">${i+1}. ${html}</div>`;
+  }).join('');
+}
+function checkFillAct(){
+  let ok=0,total=fillActData.length;
+  document.querySelectorAll('#fill-act-qs .blank').forEach(inp=>{
+    const v=inp.value.trim().toLowerCase(),a=inp.dataset.ans.toLowerCase();
+    inp.classList.toggle('ok',v===a);inp.classList.toggle('bad',v!==a);
+    if(v===a) ok++;
+  });
+  document.getElementById('fill-act-result').innerHTML=
+    `<div class="result-msg ${ok===total?'ok':'bad'}">${ok===total?'🎉 Perfect!':'⚠️'} ${ok}/${total} correct</div>`;
+}
+function resetFillAct(){
+  document.querySelectorAll('#fill-act-qs .blank').forEach(inp=>{inp.value='';inp.className='blank';});
+  document.getElementById('fill-act-result').innerHTML='';
+}
+
+// ── MATCH ──
+const matchPairs=[
+  {w:'headache',d:'Đau đầu'},
+  {w:'sore throat',d:'Đau họng'},
+  {w:'dizziness',d:'Chóng mặt'},
+  {w:'rash',d:'Phát ban'},
+  {w:'swollen',d:'Sưng'},
+  {w:'prescription',d:'Đơn thuốc'},
+  {w:'allergic',d:'Dị ứng'},
+  {w:'appointment',d:'Lịch hẹn khám'},
+];
+let matchSel=null,matchScore=0;
+function initMatch(){
+  matchSel=null;matchScore=0;
+  const pairs=[...matchPairs].sort(()=>Math.random()-.5).slice(0,6);
+  const ws=[...pairs].sort(()=>Math.random()-.5);
+  const ds=[...pairs].sort(()=>Math.random()-.5);
+  document.getElementById('match-words').innerHTML=ws.map(p=>`<div class="match-item" data-w="${p.w}" onclick="selMatch(this,'w')">${p.w}</div>`).join('');
+  document.getElementById('match-defs').innerHTML=ds.map(p=>`<div class="match-item" data-w="${p.w}" onclick="selMatch(this,'d')">${p.d}</div>`).join('');
+  document.getElementById('match-score').innerHTML='';
+}
+function selMatch(el,type){
+  if(el.classList.contains('correct')) return;
+  if(!matchSel){el.classList.add('selected');matchSel={el,type};return;}
+  if(matchSel.type===type){
+    document.querySelectorAll('.match-item.selected').forEach(e=>e.classList.remove('selected'));
+    el.classList.add('selected');matchSel={el,type};return;
+  }
+  const wEl=type==='w'?el:matchSel.el,dEl=type==='d'?el:matchSel.el;
+  if(wEl.dataset.w===dEl.dataset.w){
+    wEl.classList.remove('selected');dEl.classList.remove('selected');
+    wEl.classList.add('correct');dEl.classList.add('correct');matchScore++;
+    const total=document.querySelectorAll('#match-words .match-item').length;
+    document.getElementById('match-score').innerHTML=`<div class="score-b">⭐ ${matchScore}/${total}</div>${matchScore===total?'<div class="result-msg ok">🎉 Perfect!</div>':''}`;
+  } else {
+    wEl.classList.add('wrong');dEl.classList.add('wrong');
+    setTimeout(()=>{wEl.classList.remove('wrong','selected');dEl.classList.remove('wrong','selected');},500);
+  }
+  matchSel=null;
+}
+
+// ── SORT ──
+const sortData=[
+  {words:['I','have','a','pain','in','my','leg.'],answer:'I have a pain in my leg.'},
+  {words:['My','back','aches','and','I','feel','dizzy.'],answer:'My back aches and I feel dizzy.'},
+  {words:["I'd","like","to","make","an","appointment."],answer:"I'd like to make an appointment."},
+  {words:['Should','I','take','this','with','food?'],answer:'Should I take this with food?'},
+  {words:["I'm",'allergic','to','penicillin.'],answer:"I'm allergic to penicillin."},
+];
+function buildSort(){
+  document.getElementById('sort-qs').innerHTML=sortData.map((q,i)=>{
+    const sh=[...q.words].sort(()=>Math.random()-.5);
+    return `<div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:700;margin-bottom:7px;color:var(--muted);font-size:12px;">Sentence ${i+1}:</div>
+      <div class="word-bank" id="sb-${i}">${sh.map(w=>`<div class="wchip" onclick="placeW(this,${i},'${w.replace(/'/g,"\\'")}' )">${w}</div>`).join('')}</div>
+      <div class="sort-tgt" id="st-${i}" data-ans="${q.answer}"></div>
+      <div style="display:flex;gap:7px;margin-top:8px;">
+        <button class="btn btn-teal" style="font-size:12px;padding:7px 14px;" onclick="checkSort(${i})">✅ Check</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:7px 14px;" onclick="resetSort(${i})">🔄 Reset</button>
+      </div>
+      <div id="sr-${i}" style="margin-top:7px;"></div>
+    </div>`;
+  }).join('');
+}
+function placeW(el,qi,w){
+  if(el.classList.contains('used')) return;
+  el.classList.add('used');
+  const chip=document.createElement('div');chip.className='placed';chip.textContent=w;
+  chip.onclick=()=>{chip.remove();el.classList.remove('used');};
+  document.getElementById('st-'+qi).appendChild(chip);
+}
+function checkSort(qi){
+  const tgt=document.getElementById('st-'+qi);
+  const placed=Array.from(tgt.querySelectorAll('.placed')).map(c=>c.textContent).join(' ');
+  const ok=placed.replace(/[?.]/g,'').toLowerCase()===tgt.dataset.ans.replace(/[?.]/g,'').toLowerCase();
+  document.getElementById('sr-'+qi).innerHTML=ok
+    ?`<div class="result-msg ok">🎉 Correct!</div>`
+    :`<div class="result-msg bad">❌ Answer: <em>${tgt.dataset.ans}</em></div>`;
+}
+function resetSort(qi){
+  document.getElementById('st-'+qi).innerHTML='';
+  document.getElementById('sr-'+qi).innerHTML='';
+  document.querySelectorAll(`#sb-${qi} .wchip`).forEach(c=>c.classList.remove('used'));
+}
+
+// ── QUIZ ──
+const quizData=[
+  {q:'You use "my, your, his, her" with...',opts:['food','body parts','weather','jobs'],ans:1},
+  {q:'One foot, two ___.',opts:['foots','feets','feet','foot'],ans:2},
+  {q:'"I get hay fever every summer" means...',opts:['It happens once','It happens every year','It happened once last year','It will never happen again'],ans:1},
+  {q:'Which word means "đau bụng kèm buồn nôn"?',opts:['headache','nausea','rash','swollen'],ans:1},
+  {q:'"Can I see a female doctor?" — this phrase is used when...',opts:['ordering food','booking an appointment','at the pharmacy','asking for directions'],ans:1},
+  {q:'"Take WITH food" on a medicine label means...',opts:['take it before eating only','take it on an empty stomach','take it together with a meal','do not eat while taking it'],ans:2},
+  {q:'Which is a serious illness?',opts:['headache','cancer','cold','toothache'],ans:1},
+  {q:'"My back aches" — what does "aches" mean?',opts:['itches','feels pain','feels cold','feels happy'],ans:1},
+];
+let quizAnswers={};
+function buildQuiz(){
+  quizAnswers={};
+  document.getElementById('quiz-items').innerHTML=quizData.map((q,i)=>
+    `<div class="quiz-item"><div class="quiz-q">${i+1}. ${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>
+      `<div class="quiz-opt" onclick="answerQuiz(this,${i},${oi},${q.ans})">${String.fromCharCode(65+oi)}. ${o}</div>`
+    ).join('')}</div></div>`).join('');
+  document.getElementById('quiz-total').innerHTML='';
+  document.getElementById('quiz-prog').style.width='0%';
+}
+function answerQuiz(el,qi,oi,correct){
+  if(quizAnswers[qi]!==undefined) return;
+  quizAnswers[qi]=oi;
+  const opts=el.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(oi===correct) el.classList.add('correct');
+  else{el.classList.add('incorrect');opts[correct].classList.add('correct');}
+  document.getElementById('quiz-prog').style.width=(Object.keys(quizAnswers).length/quizData.length*100)+'%';
+  if(Object.keys(quizAnswers).length===quizData.length){
+    const ok=Object.entries(quizAnswers).filter(([i,v])=>v===quizData[i].ans).length;
+    document.getElementById('quiz-total').innerHTML=
+      `<div class="score-b">🏆 ${ok}/${quizData.length}</div>
+       <button class="btn btn-ghost" style="margin-top:6px;" onclick="buildQuiz()">🔄 Play again</button>`;
+  }
+}
+
+// ── HOMEWORK 1 ──
+const hw1Data=[
+  {s:'I have a pain in ___ stomach. (possessive)',ans:'my'},
+  {s:'One tooth, two ___.',ans:'teeth'},
+  {s:"I've got a bad ___. I keep coughing.",ans:'cough'},
+  {s:'My throat is sore. I have a ___ ___.',ans:'sore throat'},
+  {s:"I feel dizzy and I think I'm going to be ___.",ans:'sick'},
+  {s:'This medicine has side ___ like nausea.',ans:'effects'},
+  {s:"I'd like to make an ___ to see the doctor.",ans:'appointment'},
+  {s:'Take this medicine three times daily WITH ___.',ans:'food'},
+];
+function buildHw1(){
+  document.getElementById('hw1-qs').innerHTML=hw1Data.map((item,i)=>{
+    const html=item.s.replace('___',`<input class="blank" data-ans="${item.ans.split(' ')[0]}" placeholder="..."> ${item.s.includes('sore throat')?'<input class="blank" data-ans="throat" placeholder="...">':''}`);
+    return `<div class="fill-s" style="font-size:14px;">${i+1}. ${html}</div>`;
+  }).join('');
+}
+function checkHw1(){
+  let ok=0,total=0;
+  document.querySelectorAll('#hw1-qs .blank').forEach(inp=>{
+    total++;
+    const v=inp.value.trim().toLowerCase(),a=inp.dataset.ans.toLowerCase();
+    inp.classList.toggle('ok',v===a);inp.classList.toggle('bad',v!==a);
+    if(v===a) ok++;
+  });
+  document.getElementById('hw1-result').innerHTML=
+    `<div class="result-msg ${ok===total?'ok':'bad'}">${ok===total?'🎉 Tuyệt vời!':'📝 Cố lên!'} ${ok}/${total} correct</div>`;
+}
+function resetHw1(){
+  document.querySelectorAll('#hw1-qs .blank').forEach(inp=>{inp.value='';inp.className='blank';});
+  document.getElementById('hw1-result').innerHTML='';
+}
+
+// ── HOMEWORK 3 QUIZ ──
+const hw3Data=[
+  {q:'A pharmacist can answer questions about...',opts:['flight bookings','medicine and dosage','restaurant menus','school timetables'],ans:1},
+  {q:'"Take for 7 days. Complete the full course." means...',opts:['stop when you feel better','take all 7 days even if you feel better','take it only once','take it for 7 weeks'],ans:1},
+  {q:'Which symptom is most serious and needs urgent care?',opts:['runny nose','headache','severe chest pain','sore throat'],ans:2},
+  {q:'"I have a referral" is used when...',opts:['booking a flight','seeing a specialist doctor','ordering medicine online','asking for a discount'],ans:1},
+];
+function buildHw3(){
+  document.getElementById('hw3-quiz').innerHTML=hw3Data.map((q,i)=>
+    `<div class="quiz-item"><div class="quiz-q">${i+1}. ${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>
+      `<div class="quiz-opt hw3-opt" data-qi="${i}" data-oi="${oi}" data-correct="${q.ans}" onclick="selectHw3(this)">${String.fromCharCode(65+oi)}. ${o}</div>`
+    ).join('')}</div></div>`).join('');
+  document.getElementById('hw3-result').innerHTML='';
+}
+function selectHw3(el){
+  document.querySelectorAll(`.hw3-opt[data-qi="${el.dataset.qi}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function checkHw3(){
+  let ok=0;
+  hw3Data.forEach((q,i)=>{
+    const opts=document.querySelectorAll(`.hw3-opt[data-qi="${i}"]`);
+    let answered=false;
+    opts.forEach(o=>{
+      if(o.classList.contains('selected')){
+        answered=true;
+        if(parseInt(o.dataset.oi)===q.ans){o.classList.add('correct');ok++;}
+        else{o.classList.add('incorrect');opts[q.ans].classList.add('correct');}
+      }
+      o.classList.add('disabled');
+    });
+    if(!answered) opts[q.ans].classList.add('correct');
+  });
+  document.getElementById('hw3-result').innerHTML=
+    `<div class="result-msg ${ok===hw3Data.length?'ok':'bad'}">${ok===hw3Data.length?'🎉 Tuyệt vời!':'📝 Cố lên!'} ${ok}/${hw3Data.length} correct</div>`;
+}
+
+// ── WORD COUNT ──
+function countWords(){
+  const t=document.getElementById('hw2-area').value.trim();
+  document.getElementById('wc').textContent=t?t.split(/\s+/).length:0;
+}
+
+// ── INIT ──
+buildVfc();
+buildVtable(vocabData);
+attachBodyClicks();
+initBodyMap();
+buildExpr();
+buildConvo2();
+buildMedQ();
+buildFillAct();
+initMatch();
+buildSort();
+buildQuiz();
+buildHw1();
+buildHw3();
+</script>
+</body>
+</html>
